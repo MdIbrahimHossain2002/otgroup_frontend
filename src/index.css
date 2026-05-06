@@ -1,0 +1,553 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════
+   PROFESSIONAL COLOR THEME VARIABLES
+═══════════════════════════════════════ */
+:root {
+  --navy:         #0f2044;
+  --navy-mid:     #162d5c;
+  --royal:        #1a3a7c;
+  --blue:         #1e4fa0;
+  --blue-light:   #2563c0;
+  --accent:       #3b82f6;
+  --accent2:      #60a5fa;
+  --glass-bg:     rgba(255, 255, 255, 0.09);
+  --glass-bdr:    rgba(255, 255, 255, 0.16);
+  --text-white:   #ffffff;
+  --text-muted:   rgba(255, 255, 255, 0.5);
+  --text-dim:     rgba(255, 255, 255, 0.35);
+  --green:        #34d399;
+  --orange:       #fbbf24;
+
+  /* Legacy vars kept for safety */
+  --color-primary:      15 15 15;
+  --color-primary-dark: 0 0 0;
+  --color-bg-light:     243 244 246;
+  --color-card:         255 255 255;
+  --color-border:       226 232 240;
+  --color-text:         15 23 42;
+}
+
+/* ═══════════════════════════════════════
+   PAGE BACKGROUND — deep navy-to-blue gradient
+═══════════════════════════════════════ */
+.login-bg {
+  background: linear-gradient(150deg, #0f2044 0%, #162d5c 35%, #1a3a7c 65%, #1e4fa0 100%);
+}
+
+/* ═══════════════════════════════════════
+   ANIMATED BACKGROUND BLOBS
+═══════════════════════════════════════ */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.18;
+  animation: floatBlob 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.blob-1 {
+  width: 420px;
+  height: 420px;
+  background: #3b82f6;
+  top: -90px;
+  left: -90px;
+  animation-delay: 0s;
+}
+
+.blob-2 {
+  width: 520px;
+  height: 520px;
+  background: #0a1628;
+  bottom: -110px;
+  right: -110px;
+  animation-delay: -3s;
+}
+
+.blob-3 {
+  width: 300px;
+  height: 300px;
+  background: #60a5fa;
+  bottom: 20%;
+  left: 10%;
+  animation-delay: -5s;
+}
+
+.blob-4 {
+  width: 260px;
+  height: 260px;
+  background: #0f2044;
+  top: 30%;
+  right: 15%;
+  animation-delay: -2s;
+}
+
+/* ═══════════════════════════════════════
+   3D FLOATING SHAPES
+═══════════════════════════════════════ */
+.shape {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.shape-wavy {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+  box-shadow: inset 0 4px 16px rgba(255, 255, 255, 0.15), 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.shape-left-top {
+  top: 22%;
+  left: 8%;
+  animation: floatShape 7s ease-in-out infinite;
+  transform: rotate(-20deg);
+}
+
+.shape-left-bottom {
+  top: 35%;
+  left: 10%;
+  width: 70px;
+  height: 70px;
+  animation: floatShape 9s ease-in-out infinite;
+  animation-delay: -3s;
+  transform: rotate(30deg);
+  border-radius: 60% 40% 40% 60% / 60% 60% 40% 40%;
+}
+
+.shape-spiral {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #93c5fd, #60a5fa);
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  box-shadow: inset 0 4px 16px rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.shape-right-top {
+  top: 20%;
+  right: 10%;
+  animation: floatShape 8s ease-in-out infinite;
+  animation-delay: -1s;
+  transform: rotate(15deg);
+}
+
+.shape-right-bottom {
+  top: 40%;
+  right: 7%;
+  width: 55px;
+  height: 55px;
+  animation: floatShape 10s ease-in-out infinite;
+  animation-delay: -4s;
+  transform: rotate(-30deg);
+}
+
+.shape-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 14px solid rgba(96, 165, 250, 0.4);
+  background: transparent;
+  animation: floatShape 11s ease-in-out infinite;
+}
+
+.shape-bottom-left {
+  bottom: 18%;
+  left: 12%;
+  animation-delay: -6s;
+}
+
+.shape-top-right {
+  top: 12%;
+  right: 20%;
+  width: 80px;
+  height: 80px;
+  border-width: 10px;
+  animation-delay: -2s;
+}
+
+.shape-extra-1 {
+  width: 85px;
+  height: 85px;
+  bottom: 10%;
+  right: 25%;
+  animation: floatShape 9s ease-in-out infinite;
+  animation-delay: -7s;
+  transform: rotate(50deg);
+  border-radius: 50% 30% 60% 40% / 40% 60% 30% 50%;
+}
+
+.shape-extra-2 {
+  width: 60px;
+  height: 60px;
+  top: 8%;
+  left: 30%;
+  animation: floatShape 7s ease-in-out infinite;
+  animation-delay: -1.5s;
+  transform: rotate(-45deg);
+}
+
+.shape-extra-3 {
+  width: 85px;
+  height: 85px;
+  top: 60%;
+  left: 3%;
+  border-radius: 50%;
+  border: 12px solid rgba(96, 165, 250, 0.35);
+  background: transparent;
+  animation: floatShape 12s ease-in-out infinite;
+  animation-delay: -8s;
+}
+
+.shape-extra-4 {
+  width: 75px;
+  height: 75px;
+  bottom: 30%;
+  right: 5%;
+  animation: floatShape 6s ease-in-out infinite;
+  animation-delay: -4s;
+  transform: rotate(25deg);
+  border-radius: 35% 65% 55% 45% / 55% 35% 65% 45%;
+}
+
+/* ═══════════════════════════════════════
+   GLASS CARD
+═══════════════════════════════════════ */
+.glass-card {
+  position: relative;
+  z-index: 10;
+  width: 360px;
+  padding: 2rem 2rem 1.5rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Responsive glass card */
+@media (max-width: 420px) {
+  .glass-card {
+    width: calc(100vw - 32px);
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+}
+
+.card-hidden {
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+}
+
+.card-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ═══════════════════════════════════════
+   STAGGERED FIELD ANIMATIONS
+═══════════════════════════════════════ */
+.field-hidden  { opacity: 0; transform: translateY(16px); }
+
+.field-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.field-delay-1 { transition-delay: 0.15s; }
+.field-delay-2 { transition-delay: 0.25s; }
+.field-delay-3 { transition-delay: 0.35s; }
+.field-delay-4 { transition-delay: 0.45s; }
+.field-delay-5 { transition-delay: 0.55s; }
+.field-delay-6 { transition-delay: 0.65s; }
+
+/* ═══════════════════════════════════════
+   LOGO AREA
+═══════════════════════════════════════ */
+.logo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.2rem;
+  gap: 6px;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--accent), var(--blue-light));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+}
+
+.logo-text {
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* ═══════════════════════════════════════
+   LOGIN TITLE
+═══════════════════════════════════════ */
+.login-title {
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+/* ═══════════════════════════════════════
+   FORM FIELDS
+═══════════════════════════════════════ */
+.field-group { margin-bottom: 0.9rem; }
+
+.field-label {
+  display: block;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 12px;
+  margin-bottom: 5px;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+.input-wrapper { position: relative; }
+
+.glass-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: white;
+  font-size: 13px;
+  outline: none;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.glass-input::placeholder { color: rgba(255, 255, 255, 0.42); }
+
+.glass-input:focus {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.input-with-icon .glass-input { padding-right: 40px; }
+
+.eye-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.55);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  transition: color 0.2s;
+}
+.eye-btn:hover { color: white; }
+
+/* ═══════════════════════════════════════
+   FORGOT PASSWORD
+═══════════════════════════════════════ */
+.forgot-row {
+  text-align: right;
+  margin-bottom: 0.8rem;
+  margin-top: -0.3rem;
+}
+
+.forgot-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.forgot-btn:hover { color: white; }
+
+/* ═══════════════════════════════════════
+   ROLE SELECTOR
+═══════════════════════════════════════ */
+.role-selector { display: flex; gap: 10px; margin-bottom: 1rem; }
+
+.role-btn {
+  flex: 1;
+  padding: 9px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.role-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(96, 165, 250, 0.4);
+  color: white;
+}
+
+.role-active {
+  background: white !important;
+  color: #1a3a7c !important;
+  border-color: white !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* ═══════════════════════════════════════
+   SIGN IN BUTTON
+═══════════════════════════════════════ */
+.signin-btn {
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #1e4fa0);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+  margin-bottom: 1rem;
+}
+
+.signin-btn:hover {
+  opacity: 0.9;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.45);
+  transform: translateY(-1px);
+}
+.signin-btn:active { transform: translateY(0); }
+
+/* ═══════════════════════════════════════
+   DIVIDER
+═══════════════════════════════════════ */
+.divider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.divider-text {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════
+   SOCIAL BUTTONS
+═══════════════════════════════════════ */
+.social-row { display: flex; gap: 10px; margin-bottom: 1.2rem; }
+
+.social-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, border-color 0.2s;
+}
+
+.social-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.38);
+  transform: translateY(-2px);
+}
+.social-btn:active { transform: translateY(0); }
+
+/* ═══════════════════════════════════════
+   REGISTER LINK
+═══════════════════════════════════════ */
+.register-row {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.register-link {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity 0.2s;
+}
+.register-link:hover { opacity: 0.75; }
+
+/* ═══════════════════════════════════════
+   KEYFRAME ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes floatBlob {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(20px, -30px) scale(1.05); }
+  66%  { transform: translate(-15px, 15px) scale(0.97); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes floatShape {
+  0%   { transform: translateY(0px) rotate(0deg); }
+  50%  { transform: translateY(-18px) rotate(8deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+/* ═══════════════════════════════════════
+   VALIDATION ERRORS
+═══════════════════════════════════════ */
+.error-text {
+  color: #f87171;
+  font-size: 11px;
+  margin-top: 4px;
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+.input-error {
+  border-color: #f87171 !important;
+  background: rgba(248, 113, 113, 0.1) !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE GLOBAL HELPERS
+═══════════════════════════════════════ */
+@media (max-width: 767px) {
+  .login-bg { padding: 16px; }
+}
