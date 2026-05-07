@@ -124,7 +124,7 @@ function ConnectionLines({ visible }) {
         pointerEvents: "none", opacity: visible ? 1 : 0,
         transition: "opacity 0.6s ease",
       }}
-      viewBox="0 0 400 260"
+      viewBox="0 0 520 340"
       preserveAspectRatio="xMidYMid meet"
     >
       <defs>
@@ -152,15 +152,15 @@ function ConnectionLines({ visible }) {
         `}</style>
       </defs>
       {/* Center to each module */}
-      <line className="conn-line" x1="200" y1="130" x2="65"  y2="65"  style={{ animationDelay: "0.1s" }} />
-      <line className="conn-line" x1="200" y1="130" x2="335" y2="65"  style={{ animationDelay: "0.2s" }} />
-      <line className="conn-line" x1="200" y1="130" x2="65"  y2="195" style={{ animationDelay: "0.3s" }} />
-      <line className="conn-line" x1="200" y1="130" x2="335" y2="195" style={{ animationDelay: "0.4s" }} />
+      <line className="conn-line" x1="260" y1="170" x2="60"  y2="60"  style={{ animationDelay: "0.1s" }} />
+      <line className="conn-line" x1="260" y1="170" x2="460" y2="60"  style={{ animationDelay: "0.2s" }} />
+      <line className="conn-line" x1="260" y1="170" x2="60"  y2="280" style={{ animationDelay: "0.3s" }} />
+      <line className="conn-line" x1="260" y1="170" x2="460" y2="280" style={{ animationDelay: "0.4s" }} />
       {/* Animated data flow dots */}
-      <line className="conn-dot" x1="200" y1="130" x2="65"  y2="65"  stroke="#d4af37" style={{ animationDelay: "0.8s" }} />
-      <line className="conn-dot" x1="200" y1="130" x2="335" y2="65"  stroke="#3b82f6" style={{ animationDelay: "1.0s" }} />
-      <line className="conn-dot" x1="200" y1="130" x2="65"  y2="195" stroke="#22c55e" style={{ animationDelay: "1.2s" }} />
-      <line className="conn-dot" x1="200" y1="130" x2="335" y2="195" stroke="#8b5cf6" style={{ animationDelay: "1.4s" }} />
+      <line className="conn-dot" x1="260" y1="170" x2="60"  y2="60"  stroke="#d4af37" style={{ animationDelay: "0.8s" }} />
+      <line className="conn-dot" x1="260" y1="170" x2="460" y2="60"  stroke="#3b82f6" style={{ animationDelay: "1.0s" }} />
+      <line className="conn-dot" x1="260" y1="170" x2="60"  y2="280" stroke="#22c55e" style={{ animationDelay: "1.2s" }} />
+      <line className="conn-dot" x1="260" y1="170" x2="460" y2="280" stroke="#8b5cf6" style={{ animationDelay: "1.4s" }} />
     </svg>
   );
 }
@@ -168,10 +168,10 @@ function ConnectionLines({ visible }) {
 /* ── Module node ─────────────────────────────── */
 function ModuleNode({ mod, index, visible, syncActive }) {
   const positions = [
-    { top: "8%",  left: "4%" },
-    { top: "8%",  right: "4%" },
-    { bottom: "8%", left: "4%" },
-    { bottom: "8%", right: "4%" },
+    { top: "4%",  left: "2%" },
+    { top: "4%",  right: "2%" },
+    { bottom: "4%", left: "2%" },
+    { bottom: "4%", right: "2%" },
   ];
   const colors = ["#d4af37", "#3b82f6", "#22c55e", "#8b5cf6"];
   const color = colors[index];
@@ -386,7 +386,7 @@ export default function LoginToDashboardAnimation({
         <div style={{
           position: "relative", zIndex: 2,
           display: "flex", flexDirection: "column",
-          alignItems: "center", gap: 20,
+          alignItems: "center", gap: 32,
           opacity: showAssemble ? 0 : 1,
           transform: showAssemble ? "scale(0.92)" : "scale(1)",
           transition: "opacity 0.5s ease, transform 0.5s ease",
@@ -396,7 +396,7 @@ export default function LoginToDashboardAnimation({
           {/* Title */}
           <div style={{
             color: "#e8edf5", fontSize: 11, letterSpacing: 5,
-            fontWeight: 600, marginBottom: 8,
+            fontWeight: 600, marginBottom: 12,
             animation: "fadeSlideUp 0.6s ease forwards",
             opacity: 0,
           }}>
@@ -422,7 +422,7 @@ export default function LoginToDashboardAnimation({
 
           {/* Module grid (boot phase) */}
           <div style={{
-            position: "relative", width: 400, height: 260, marginTop: 8,
+            position: "relative", width: 520, height: 340, marginTop: 12,
             opacity: showModules && !showAssemble ? 1 : 0,
             transition: "opacity 0.4s ease",
           }}>
@@ -462,7 +462,7 @@ export default function LoginToDashboardAnimation({
           position: "absolute", inset: 0, zIndex: 3,
           display: "flex", flexDirection: "column",
           alignItems: "center", justifyContent: "center",
-          gap: 24, padding: 40,
+          gap: 40, padding: 60,
           opacity: showAssemble ? 1 : 0,
           transition: "opacity 0.6s ease",
           pointerEvents: "none",
@@ -489,8 +489,8 @@ export default function LoginToDashboardAnimation({
 
           {/* Cards grid */}
           <div style={{
-            width: "100%", maxWidth: 640,
-            display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10,
+            width: "100%", maxWidth: 680,
+            display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20,
           }}>
             {DASHBOARD_CARDS.map((card, i) => (
               <DashboardCard key={card.label} card={card} index={i} visible={showAssemble} />
@@ -499,9 +499,9 @@ export default function LoginToDashboardAnimation({
 
           {/* Recent activity stub */}
           <div style={{
-            width: "100%", maxWidth: 640,
+            width: "100%", maxWidth: 680,
             border: "1px solid #1e2d4a",
-            padding: "14px 16px",
+            padding: "20px 24px",
             opacity: showAssemble ? 1 : 0,
             transform: showAssemble ? "translateY(0)" : "translateY(16px)",
             transition: "opacity 0.5s ease 0.6s, transform 0.5s ease 0.6s",
