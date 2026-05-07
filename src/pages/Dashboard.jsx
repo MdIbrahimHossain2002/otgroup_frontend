@@ -31,11 +31,11 @@ export default function Dashboard() {
   ]);
 
   const [dashboardActivities, setDashboardActivities] = useState([
-    { title: "Updated inventory counts after receiving supplier shipment", meta: "Inventory · Warehouse · 2026-04-29" },
-    { title: "Uploaded packing list for INV-24031", meta: "Documents · Invoices · 2026-04-15" },
-    { title: "Created invoice INV-24042 for Harborline Supplies Co.", meta: "Invoices · Sales · 2026-04-14" },
-    { title: "Logged expense: Port handling & local transport", meta: "Payments · Expenses · 2026-04-10" },
-    { title: "Marked invoice INV-24018 as paid", meta: "Payments · Invoices · 2026-04-03" },
+    { title: "COMMERCIAL INVOICE", meta: "Inventory · Warehouse · 2026-04-29" },
+    { title: "SALE CONTRACT/PROFORMA INVOICE", meta: "Documents · Invoices · 2026-04-15" },
+    { title: "CERTIFICATE OF CHEMICAL ANALYSIS", meta: "Invoices · Sales · 2026-04-14" },
+    { title: "COMMERCIAL INVOICE", meta: "Payments · Expenses · 2026-04-10" },
+    { title: "SALE CONTRACT/PROFORMA INVOICE", meta: "Payments · Invoices · 2026-04-03" },
   ]);
 
   useEffect(() => {
